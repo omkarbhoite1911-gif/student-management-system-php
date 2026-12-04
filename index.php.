@@ -1,0 +1,14 @@
+<?php
+echo "Welcome to Student Management System";
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+    <h1>Student Management System</h1>
+    <p>Manage student records easily.</p>
+</body>
+</html>
