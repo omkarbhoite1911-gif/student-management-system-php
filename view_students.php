@@ -2,8 +2,22 @@
 <?php
 require_once "config/database.php";
 
-$sql = "SELECT * FROM students ORDER BY id DESC";
-$result = $conn->query($sql);
+$search = trim($_GET['search'] ?? '');
+
+$sql = "SELECT * FROM students
+        WHERE name LIKE ?
+        OR email LIKE ?
+        OR course LIKE ?
+        ORDER BY id DESC";
+
+$stmt = $conn->prepare($sql);
+
+$keyword = "%" . $search . "%";
+
+$stmt->bind_param("sss", $keyword, $keyword, $keyword);
+$stmt->execute();
+
+$result = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -26,7 +40,18 @@ $result = $conn->query($sql);
 <div class="main">
 
     <h1>Student Records</h1>
-    <p>View all registered students.</p>
+    <p>Search and manage registered students.</p>
+
+    <form method="GET" action="view_students.php">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search name, email or course..."
+            value="<?= htmlspecialchars($search) ?>"
+        >
+        <button type="submit" class="button">Search</button>
+        <a href="view_students.php" class="button">Reset</a>
+    </form>
 
     <div class="table-container">
         <table>
@@ -46,7 +71,6 @@ $result = $conn->query($sql);
             <?php if ($result && $result->num_rows > 0): ?>
 
                 <?php while ($row = $result->fetch_assoc()): ?>
-
                 <tr>
                     <td><?= (int)$row['id'] ?></td>
                     <td><?= htmlspecialchars($row['name']) ?></td>
@@ -55,13 +79,12 @@ $result = $conn->query($sql);
                     <td><?= htmlspecialchars($row['course']) ?></td>
                     <td><?= htmlspecialchars($row['created_at']) ?></td>
                 </tr>
-
                 <?php endwhile; ?>
 
             <?php else: ?>
 
                 <tr>
-                    <td colspan="6">No student records found.</td>
+                    <td colspan="6">No matching students found.</td>
                 </tr>
 
             <?php endif; ?>
@@ -74,3 +97,8 @@ $result = $conn->query($sql);
 
 </body>
 </html>
+
+<?php
+$stmt->close();
+$conn->close();
+?>
