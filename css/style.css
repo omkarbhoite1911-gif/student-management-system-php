@@ -229,4 +229,22 @@ tr:hover {
     background: #f1f5f9;
 }
 
+.delete-button {
+    background: #dc2626;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.delete-button:hover {
+    background: #991b1b;
+}
+
+td .button {
+    margin: 3px;
+}
+
 
