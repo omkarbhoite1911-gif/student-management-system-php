@@ -1,14 +1,58 @@
+
 <?php
-echo "Welcome to Student Management System";
+echo "";
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Management System</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <h1>Student Management System</h1>
-    <p>Manage student records easily.</p>
+
+<div class="sidebar">
+    <h2>SMS Portal</h2>
+    <a href="index.php">Dashboard</a>
+    <a href="add_student.php">Add Student</a>
+    <a href="view_students.php">View Students</a>
+</div>
+
+<div class="main">
+
+    <h1>Student Management Dashboard</h1>
+    <p>Welcome to your Student Management System.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Courses</h3>
+            <h2>0</h2>
+        </div>
+
+        <div class="card">
+            <h3>System Status</h3>
+            <h2>Ready</h2>
+        </div>
+
+    </div>
+
+    <h2>Quick Actions</h2>
+
+    <a class="button" href="add_student.php">+ Add New Student</a>
+
+    <a class="button" href="view_students.php">View Records</a>
+
+</div>
+
 </body>
 </html>
+
